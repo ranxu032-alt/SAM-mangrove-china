@@ -1,0 +1,335 @@
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+
+        
+
+
+        {
+            "name": "Python : data_split",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/root/adapter_v2/datasplit.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--config=/root/configs/train_img_encoder_h5.yaml",
+                "--output-dir=/root/Mangrove_splits"
+            ],
+        },
+        {
+            "name": "Python : resultT1.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/home/lmk_qd_group/SAM-mangrove/adapter_v2/resultT1.py",
+            "console": "integratedTerminal",
+            "args": ""
+        },
+        
+        
+        {
+            "name": "Python : datatest.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/home/lmk_qd_group/SAM-mangrove/datatest.py",
+            "cwd": "/home/lmk_qd_group/SAM-mangrove",
+            "console": "integratedTerminal",
+            "args": ""
+        },
+        {
+            "name": "Python: h5maker",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/home/lmk_qd_group/SAM-mangrove/hdf_maker.py",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        
+        {
+            "name": "Python: V3train_img_encoder",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/home/lmk_qd_group/SAM-mangrove/adapter_v3/train_img_encoder.py", // 关键修改1：指定以模块模式运行
+            "args": [
+                "torch.distributed.run",//启动器模块
+                "--nproc_per_node=3",// 使用4个GPU
+                "--nnodes=1",//参与训练的节点总数(单机训练)
+                "--master_addr=connect.nmb2.seetacloud.com",// 主节点地址ssh -p 45013 root@connect.nmb2.seetacloud.com
+                "--master_port=29500",  // 建议更换端口
+                "/root/adapter_v2/train_img_encoder.py",
+                "--config=/root/configs/train_img_encoder_h5.yaml",
+                "--name=mangrove_test",
+                "--tag=v1"
+            ],
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "0,1,2", // 指定使用的GPU
+                "NCCL_BLOCKING_WAIT": "1",
+                "NCCL_ASYNC_ERROR_HANDLING": "0",
+                "NCCL_DEBUG": "INFO",
+                "NCCL_SOCKET_TIMEOUT": "120000",
+                "CUDA_LAUNCH_BLOCKING": "1",
+                "LOCAL_RANK": "${env:LOCAL_RANK}", // 确保传递环境变量
+                "PYTORCH_CUDA_ALLOC_CONF": "max_split_size_mb:32,garbage_collection_threshold:0.8",//内存优化配置
+                "OMP_NUM_THREADS": "4",  // 显式设置OMP线程
+                "PYTHONPATH": "${workspaceFolder}" // 将项目根目录（${workspaceFolder}）加入Python的模块搜索路径
+            },
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Python: V2train_img_encoder",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/root/adapter_v2/train_img_encoder.py", // 关键修改1：指定以模块模式运行
+            "args": [
+                "--config=/root/configs/train_img_encoder_h5.yaml",
+                "--name=mangrove_test",
+                "--tag=v1"
+            ],
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "0,1,2", // 指定使用的GPU
+                "NCCL_BLOCKING_WAIT": "1",
+                "NCCL_ASYNC_ERROR_HANDLING": "0",
+                "NCCL_DEBUG": "INFO",
+                "NCCL_SOCKET_TIMEOUT": "120000",
+                "CUDA_LAUNCH_BLOCKING": "1",
+                "LOCAL_RANK": "${env:LOCAL_RANK}", // 确保传递环境变量
+                "PYTORCH_CUDA_ALLOC_CONF": "max_split_size_mb:32,garbage_collection_threshold:0.8",//内存优化配置
+                "OMP_NUM_THREADS": "4",  // 显式设置OMP线程
+                "PYTHONPATH": "${workspaceFolder}" // 将项目根目录（${workspaceFolder}）加入Python的模块搜索路径
+            },
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Python : test2",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/home/lmk_qd_group/SAM-mangrove/adapter_v2/test2.py",
+            "cwd": "${workspaceFolder}/",
+            "console": "integratedTerminal",
+            "args": "--config=/home/lmk_qd_group/SAM-mangrove/configs/train_img_encoder_h5.yaml"
+        },
+        {
+            "name": "Python : use",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/root/adapter_v2/use.py",
+            "cwd": "${workspaceFolder}/",
+            "console": "integratedTerminal",
+            "args": [
+                "--config=/root/configs/demo.yaml",
+                "--gpu=0",
+            ],
+        },
+        {
+            "name": "保存测试数据",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/adapter_v2/picture_test1.py",
+            "args": [
+                "--config=/home/lmk_qd_group/SAM-mangrove/configs/train_img_encoder_h5.yaml",
+                
+                "--gpu=5"
+            ],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "加载数据绘图",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/adapter_v2/picture_test1.py",
+            "args": [
+                "--load_data=/home/lmk_qd_group/SAM-mangrove/adapter_v2/test_data.joblib"
+               
+            ],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+              
+        {
+            "name": "Python : v2test_final",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/root/adapter_v2/test_final.py",
+            "cwd": "${workspaceFolder}/",
+            "console": "integratedTerminal",
+            "args": "--gpu=0"
+        },
+        {
+            "name": "Python : v3test_final",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/home/lmk_qd_group/SAM-mangrove/adapter_v3/test_final.py",
+            "cwd": "${workspaceFolder}/",
+            "console": "integratedTerminal",
+            "args": "--gpu=0"
+        },
+        {
+            "name": "Python : test_single",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/home/lmk_qd_group/SAM-mangrove/adapter_v2/test_single.py",
+            "cwd": "${workspaceFolder}/",
+            "console": "integratedTerminal",
+            "args": "--gpu=0"
+        },
+        {
+            "name": "GPU0",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/root/adapter_v2/train_img_encoder.py",
+            "args": [
+                "--config=/root/configs/muti_channel.yaml",
+                "--name=mangrove_test",
+                "--tag=v1"
+            ],
+            "env": {
+                "RANK": "0",
+                "LOCAL_RANK": "0",
+                "WORLD_SIZE": "3",
+                "MASTER_ADDR": "localhost",
+                "MASTER_PORT": "29500",
+                "CUDA_VISIBLE_DEVICES": "0,1,2",  // 关键修改：所有进程都能看到所有GPU
+                "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+                "NCCL_DEBUG": "INFO",             // 启用NCCL调试信息
+                "NCCL_SOCKET_TIMEOUT": "120000",  // 增加超时时间
+                "OMP_NUM_THREADS": "1"            // 避免CPU线程竞争
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "GPU1",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/root/adapter_v2/train_img_encoder.py",
+            "args": [
+                "--config=/root/configs/muti_channel.yaml",
+                "--name=mangrove_test",
+                "--tag=v1"
+            ],
+            "env": {
+                "RANK": "1",
+                "LOCAL_RANK": "1",
+                "WORLD_SIZE": "3",
+                "MASTER_ADDR": "localhost",
+                "MASTER_PORT": "29500",
+                "CUDA_VISIBLE_DEVICES": "0,1,2",
+                "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+                "NCCL_DEBUG": "INFO",
+                "NCCL_SOCKET_TIMEOUT": "120000",
+                "OMP_NUM_THREADS": "1"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "GPU2",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/root/adapter_v2/train_img_encoder.py",
+            "args": [
+                "--config=/root/configs/muti_channel.yaml",
+                "--name=mangrove_test",
+                "--tag=v1"
+            ],
+            "env": {
+                "RANK": "2",
+                "LOCAL_RANK": "2",
+                "WORLD_SIZE": "3",
+                "MASTER_ADDR": "localhost",
+                "MASTER_PORT": "29500",
+                "CUDA_VISIBLE_DEVICES": "0,1,2",
+                "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+                "NCCL_DEBUG": "INFO",
+                "NCCL_SOCKET_TIMEOUT": "120000",
+                "OMP_NUM_THREADS": "1"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "GPU0_2",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/root/adapter_v2/train_img_encoder.py",
+            "args": [
+                "--config=/root/configs/muti_channel.yaml",
+                "--name=mangrove_test",
+                "--tag=v1"
+            ],
+            "env": {
+                "RANK": "0",
+                "LOCAL_RANK": "0",
+                "WORLD_SIZE": "2",  // 改为2 GPU训练
+                "MASTER_ADDR": "localhost",
+                "MASTER_PORT": "29500",
+                "CUDA_VISIBLE_DEVICES": "0,1",
+                "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+                "NCCL_DEBUG": "INFO",
+                "NCCL_SOCKET_TIMEOUT": "120000",
+                "OMP_NUM_THREADS": "1"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        
+        {
+            "name": "GPU1_2",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/root/adapter_v2/train_img_encoder.py",
+            "args": [
+                "--config=/root/configs/muti_channel.yaml",
+                "--name=mangrove_test",
+                "--tag=v1"
+            ],
+            "env": {
+                "RANK": "1",
+                "LOCAL_RANK": "1",
+                "WORLD_SIZE": "2",  // 改为2 GPU训练
+                "MASTER_ADDR": "localhost",
+                "MASTER_PORT": "29500",
+                "CUDA_VISIBLE_DEVICES": "0,1",
+                "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+                "NCCL_DEBUG": "INFO",
+                "NCCL_SOCKET_TIMEOUT": "120000",
+                "OMP_NUM_THREADS": "1"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        
+    ],
+    "compounds": [
+        {
+            "name": "3 GPU训练",
+            "configurations": ["GPU0", "GPU1", "GPU2"],
+            "stopAll": true,
+            "presentation": {
+                "group": "DDP",
+                
+            }
+        },
+        {
+            "name": "2 GPU训练",
+            "configurations": ["GPU0_2", "GPU1_2"],
+            "stopAll": true,
+            "presentation": {
+                "group": "DDP",
+                
+            }
+        }
+    ]
+    
+}

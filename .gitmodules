@@ -1,0 +1,3 @@
+[submodule "adapter_v2"]
+	path = adapter_v2
+	url = https://github.com/tianrun-chen/SAM-Adapter-PyTorch.git
